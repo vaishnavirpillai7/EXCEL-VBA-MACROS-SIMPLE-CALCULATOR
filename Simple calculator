@@ -1,0 +1,39 @@
+Private Sub CommandButton1_Click()
+
+Dim number1 As Integer
+Dim number2 As Integer
+Dim op As String
+Dim lastrow As Long
+Dim output As Double
+
+number1 = TextBox1.Value
+number2 = TextBox2.Value
+op = TextBox3.Value
+
+lastrow = Cells(Rows.Count, "A").End(xlUp).Row + 1
+Range("A" & lastrow).Value = number1
+Range("B" & lastrow).Value = number2
+Range("C" & lastrow).Value = op
+
+If op = "+" Then
+    output = number1 + number2
+    Range("D" & lastrow).Value = output
+    
+ElseIf op = "-" Then
+    output = number1 - number2
+    Range("D" & lastrow).Value = output
+    
+ElseIf op = "/" Then
+    output = number1 / number2
+    Range("D" & lastrow).Value = output
+    
+ElseIf op = "*" Then
+    output = number1 * number2
+    Range("D" & lastrow).Value = output
+    
+Else
+    MsgBox ("Please Enter a Valid Operator!")
+
+End If
+
+End Sub
